@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Watch Face Maker</title>
+<meta name="description" content="Make bright, fun pictures for your Apple Watch Photos face.">
+<meta name="theme-color" content="#7138e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Watch Face Maker">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Chewy&family=Fredoka:wght@500;700&family=Luckiest+Guy&family=Pacifico&family=Press+Start+2P&display=swap">
+<style>
+:root{--ink:#30234f;--purple:#7138e8;--pink:#ff5d9e;--yellow:#ffd84d;--line:#e9defa;--muted:#66577e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:#fff7dc;color:var(--ink);font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;font-size:16px}
+body{background-color:#fff7dc;background-image:radial-gradient(#f5e8bf 1.5px,transparent 1.6px);background-size:24px 24px}
+button,input,select,textarea{font-family:inherit;font-size:16px}
+button{cursor:pointer;color:inherit;min-height:46px;border:2px solid transparent;border-radius:15px;background:#f1eaff;padding:9px 14px;font-weight:700;touch-action:manipulation;line-height:1.2}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #087fdf;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+input,select,textarea{width:100%;min-height:48px;border:2px solid #ded2f3;border-radius:13px;padding:10px 12px;background:white;color:var(--ink);font-size:16px}
+textarea{resize:vertical;min-height:74px;line-height:1.3}
+input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--purple);min-height:40px}
+input[type=checkbox]{width:24px;min-height:24px;flex:0 0 24px;accent-color:var(--purple)}
+input[type=color]{padding:4px;height:48px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+h1,h2,h3,p{margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left));background:#7138e8;color:white;box-shadow:0 4px 0 #5725bd;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:52px;height:52px;border-radius:15px;transform:rotate(-5deg);border:2px solid #ffffff88}
+h1{font-size:32px;line-height:1;letter-spacing:-.5px;font-weight:700}
+.subtitle{font-size:15px;margin-top:5px;color:#f2eaff}
+.header-actions{display:flex;gap:9px;align-items:center}
+.header-actions button{background:#ffffff;color:var(--ink)}
+.primary{background:var(--purple)!important;color:#fff!important;box-shadow:0 3px 0 #4f22ac}
+.yellow{background:#ffd84d!important;color:#30234f!important;box-shadow:0 3px 0 #d9ad1d}
+.green{background:#147d57!important;color:#fff!important;box-shadow:0 3px 0 #0c5c40}
+.danger{background:#ffe2e7;color:#a7193b}
+.header-actions button:active{box-shadow:none}
+main{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;padding:20px;height:calc(100vh - 78px);height:calc(100dvh - 78px);min-height:560px;max-width:1600px;margin:auto}
+.stage{min-width:0;min-height:0;display:flex;flex-direction:column;background:linear-gradient(145deg,#c9f3ff,#dcd0ff 55%,#ffd9ed);border-radius:28px;padding:16px;border:2px solid white;box-shadow:0 5px 0 #eadfc3;position:relative}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sizes{display:flex;padding:4px;background:#ffffffc9;border-radius:17px;gap:4px}
+.sizes button{min-height:44px;padding:6px 13px;background:transparent;border-radius:13px;white-space:nowrap}
+.sizes button.active{background:var(--ink);color:white}
+.history{display:flex;gap:6px}
+.history button{background:white;min-width:48px;padding:7px 11px}
+.watch-area{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:28px 10px 26px}
+.watch{isolation:isolate;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;padding:13px;background:linear-gradient(145deg,#57536a,#252231 45%,#454054);border:3px solid #777183;border-radius:64px;box-shadow:0 15px 28px #3d286040,inset 0 2px 2px #ffffff55;touch-action:none;user-select:none;-webkit-user-select:none}
+.watch:before,.watch:after{content:"";position:absolute;left:16%;width:68%;height:42px;background:linear-gradient(90deg,#ff8a3d,#ffb04f 20%,#ff9b35 75%,#ef7b2c);z-index:-1;border-radius:18px}
+.watch:before{top:-35px}.watch:after{bottom:-35px}
+.crown{position:absolute;right:-13px;top:24%;width:12px;height:43px;border-radius:0 6px 6px 0;background:#504b60;border:2px solid #777183}
+.case-face{position:absolute;inset:-3px;border:3px solid #777183;border-radius:64px;background:linear-gradient(145deg,#57536a,#252231 45%,#454054);pointer-events:none;z-index:1}
+.watch:before,.watch:after{z-index:0}
+.screen{z-index:2;position:relative;width:100%;height:100%;overflow:hidden;border-radius:46px;background:#211443;touch-action:none}
+canvas{display:block}
+#editor{width:100%;height:100%;touch-action:none;cursor:grab}
+#editor:active{cursor:grabbing}
+#guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.clock{position:absolute;right:9%;top:5.5%;font:700 48px/1 -apple-system,BlinkMacSystemFont,"SF Pro Rounded",Arial,sans-serif;letter-spacing:-1px;color:white;text-shadow:0 2px 5px #000,0 0 3px #000;pointer-events:none;text-align:right}
+.item-actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.item-actions button{background:white;padding:6px 2px;min-height:50px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.item-actions .danger{background:#ffe3e9}
+.item-actions span{font-size:20px;line-height:1}
+.view-options{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+.check{display:flex!important;align-items:center;gap:8px;margin:0!important;min-height:40px;cursor:pointer;font-size:15px!important}
+.dimensions{font-size:14px;font-weight:600}
+.panel{min-width:0;min-height:0;background:white;border:2px solid white;border-radius:28px;box-shadow:0 5px 0 #eadfc3;display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:12px;background:#faf7ff;border-bottom:2px solid var(--line)}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px;background:transparent;min-height:64px;font-size:14px}
+.tabs button span{font-size:24px;line-height:1}
+.tabs button.active{background:#7138e8;color:white;box-shadow:0 3px 0 #5125b5}
+.panel-body{padding:18px;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;-webkit-overflow-scrolling:touch}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+h2{font-size:25px;line-height:1.15}
+h3{font-size:18px;margin:20px 0 10px}
+h3:first-child{margin-top:0}
+.hint{color:var(--muted);line-height:1.45;font-size:15px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.thumb{padding:7px;background:#faf7ff;border:2px solid #eee6fa;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;font-size:15px}
+.thumb:hover{border-color:#a98aed}
+.thumb.active{border-color:#7138e8;box-shadow:0 0 0 2px #7138e8;background:#f1eaff}
+.thumb canvas{width:100%;height:auto;border-radius:10px;pointer-events:none}
+.template canvas{width:72%}
+.thumb .caption{overflow-wrap:anywhere;width:100%}
+.swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.swatch{min-height:48px;height:48px;padding:0;border:3px solid #00000012;border-radius:15px}
+.swatch.active{border:3px solid var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--purple)}
+.stickers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sticker{padding:7px 3px 6px;background:#faf7ff;border-color:#efe7fa;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:78px}
+.sticker:nth-child(4n+1){background:#fff4d6}.sticker:nth-child(4n+2){background:#e8f8ff}.sticker:nth-child(4n+3){background:#ffecf4}
+.sticker canvas{width:46px;height:46px;pointer-events:none}
+.sticker span{font-size:14px;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.row>.natural{flex:0 0 auto}
+.full{width:100%}
+.card{background:#faf7ff;border:2px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}
+.callout{background:#fff5cb;border:2px solid #ffe69a;border-radius:17px;padding:14px;line-height:1.5}
+.upload-label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:125px;border:3px dashed #9d79ed;border-radius:20px;background:#f3edff;cursor:pointer;text-align:center;font-size:21px;font-weight:700;margin:14px 0;padding:15px}
+.upload-label small{font-size:15px;font-weight:500;color:var(--muted)}
+.file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;min-height:0}
+.upload-label:focus-within{outline:3px solid #087fdf}
+.selected-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:2px solid var(--line);background:#faf7ff}
+#selectedName{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:15px}
+.selected-bar button{min-height:44px}
+.slider-row{margin-top:10px}
+.slider-row label{display:flex;justify-content:space-between;margin:8px 0 0}
+.layer{display:flex;align-items:center;gap:8px}
+.layer-list{display:flex;flex-direction:column;gap:7px}
+.layer{width:100%;text-align:left;background:#f3edff;font-weight:600}
+.layer.active{background:#7138e8;color:white}
+.layer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.font-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.font-grid button.active,.mode.active{background:#7138e8;color:white}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.saved-card{background:#faf7ff;border:2px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.saved-card .saved-open{padding:0;background:transparent;display:block;width:100%;overflow:hidden}
+.saved-card canvas{width:100%;border-radius:12px}
+.saved-card strong{overflow-wrap:anywhere;text-align:center}
+.nudge{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.nudge button{padding:6px;font-size:21px}
+dialog{border:0;border-radius:26px;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);color:var(--ink);box-shadow:0 20px 70px #28144766;background:#fffdf5}
+dialog::backdrop{background:#24143fc0}
+.dialog-inner{padding:24px}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.close{min-width:46px;padding:8px;font-size:22px}
+dialog p,dialog li{font-size:17px;line-height:1.5}
+.steps{padding:0;list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:step;display:flex;gap:12px;align-items:flex-start;background:#f4efff;padding:13px;border-radius:16px}
+.steps li:before{content:counter(step);display:flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--purple);color:white;font-weight:700}
+.export-image{display:block;margin:12px auto;width:auto;height:min(38vh,350px);max-width:100%;border-radius:12px;box-shadow:0 5px 18px #30234f30;-webkit-touch-callout:default}
+.dialog-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.dialog-actions .row button{width:100%}
+.linkbutton{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:15px;background:#f1eaff;color:var(--ink);text-decoration:none;font-weight:700;text-align:center;padding:10px}
+#toast{position:fixed;z-index:20;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#30234f;color:white;padding:13px 21px;border-radius:16px;box-shadow:0 5px 20px #0003;max-width:calc(100vw - 30px);text-align:center;pointer-events:none;font-weight:600}
+.preview-mode .screen{cursor:default}
+.empty{text-align:center;padding:30px 12px;background:#faf7ff;border-radius:18px;color:var(--muted);line-height:1.5}
+.sep{border:0;border-top:2px solid var(--line);margin:20px 0}
+@media(orientation:portrait){
+ main{grid-template-columns:1fr;grid-template-rows:auto;height:auto;padding:14px;gap:16px;max-width:950px}
+ .stage{padding:14px}
+ .watch-area{flex:none;height:465px;padding:24px 8px}
+ .panel{overflow:visible}
+ .panel-body{overflow:visible;min-height:260px}
+ .tabs{position:sticky;top:0;z-index:3}
+}
+@media(max-width:600px){
+ header{padding:10px;flex-wrap:wrap;gap:8px}
+ h1{font-size:25px}.brand img{width:40px;height:40px}.subtitle{display:none}
+ .header-actions{width:100%;gap:6px}.header-actions button{flex:1;padding:8px 5px;font-size:14px}
+ main{grid-template-columns:1fr;grid-template-rows:auto;height:auto;padding:10px}
+ .stage{padding:10px;border-radius:20px}.watch-area{height:390px;flex:none;padding:22px 0}
+ .watch{padding:9px;border-radius:48px}.screen{border-radius:35px}
+ .tabs{grid-template-columns:repeat(3,1fr);padding:7px}.tabs button{min-height:52px;flex-direction:row;gap:6px}.tabs span{font-size:18px}
+ .panel{overflow:visible}.panel-body{padding:12px;overflow:visible}
+ .stickers{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .swatches{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .stage-top{justify-content:center}.sizes button{padding:6px 10px}
+}
+@media(min-width:601px) and (max-width:1000px) and (orientation:landscape){
+ header{padding:10px 12px}h1{font-size:24px}.subtitle{display:none}
+ main{padding:12px;gap:12px}.item-actions button{font-size:12px}
+ .stickers{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-height:700px) and (orientation:landscape){
+ main{height:auto;min-height:0;grid-template-rows:auto}.watch-area{min-height:440px}.panel{min-height:650px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="apple-touch-icon.png" alt=""><div><h1>Watch Face Maker</h1><p class="subtitle">Make your watch totally yours! ✨</p></div></div>
+ <nav class="header-actions" aria-label="App actions">
+  <button id="helpBtn" type="button">❓ Help</button>
+  <button id="saveBtn" type="button">💾 Save design</button>
+  <button id="exportBtn" class="yellow" type="button">📸 Save to Photos</button>
+ </nav>
+</header>
+<main>
+ <section class="stage" aria-label="Watch preview">
+  <div class="stage-top">
+   <div class="sizes" role="group" aria-label="Apple Watch Series 8 size">
+    <button type="button" data-size="41" aria-pressed="false">41 mm</button>
+    <button type="button" data-size="45" aria-pressed="true">45 mm</button>
+   </div>
+   <div class="history">
+    <button id="undoBtn" type="button" title="Undo">↶ Undo</button>
+    <button id="redoBtn" type="button" title="Redo">↷ Redo</button>
+   </div>
+  </div>
+  <div class="watch-area" id="watchArea">
+   <div class="watch" id="watch">
+    <div class="crown"></div><div class="case-face"></div>
+    <div class="screen">
+     <canvas id="editor" width="792" height="968" aria-label="Watch picture editor. Drag items to move. Pinch to resize and rotate." tabindex="0"></canvas>
+     <canvas id="guides" width="792" height="968" aria-hidden="true"></canvas>
+     <div class="clock" id="clock">10:09</div>
+    </div>
+   </div>
+  </div>
+  <div class="item-actions" aria-label="Selected item actions">
+   <button type="button" data-action="forward"><span>⬆️</span>Forward</button>
+   <button type="button" data-action="back"><span>⬇️</span>Back</button>
+   <button type="button" data-action="duplicate"><span>➕</span>Duplicate</button>
+   <button type="button" data-action="edit"><span>✏️</span>Edit</button>
+   <button type="button" data-action="delete" class="danger"><span>🗑️</span>Delete</button>
+   <button type="button" id="clearBtn"><span>🧹</span>Clear</button>
+  </div>
+  <div class="view-options">
+   <label class="check"><input type="checkbox" id="guidesToggle" checked> Safe-area guide</label>
+   <label class="check"><input type="checkbox" id="clockToggle" checked> Show clock</label>
+   <span class="dimensions" id="dimensions">45 mm · 396 × 484 px</span>
+  </div>
+ </section>
+ <section class="panel" aria-label="Design tools">
+  <div class="tabs" role="tablist" aria-label="Editor tools">
+   <button type="button" role="tab" data-tab="templates"><span>🌈</span>Ideas</button>
+   <button type="button" role="tab" data-tab="backgrounds"><span>🎨</span>Colors</button>
+   <button type="button" role="tab" data-tab="stickers"><span>⭐</span>Stickers</button>
+   <button type="button" role="tab" data-tab="text"><span>Aa</span>Text</button>
+   <button type="button" role="tab" data-tab="pictures"><span>🖼️</span>Pictures</button>
+   <button type="button" role="tab" data-tab="saved"><span>💖</span>My Faces</button>
+  </div>
+  <div class="panel-body" id="panelBody">
+
+   <div class="tab" id="tab-templates">
+    <h2>Pick a starting idea!</h2>
+    <p class="hint">Choose one, then change anything you like. Oops? Tap Undo.</p>
+    <div class="grid two" id="templateGrid"></div>
+   </div>
+
+   <div class="tab" id="tab-backgrounds" hidden>
+    <h2>Choose a background</h2>
+    <h3>Solid colors</h3>
+    <div class="swatches" id="bgColors"></div>
+    <div class="row" style="margin-top:10px"><label for="bgCustom" style="margin:0">My own color</label><input type="color" id="bgCustom" value="#7138e8"></div>
+    <h3>Cool gradients</h3>
+    <div class="grid" id="gradientGrid"></div>
+    <h3>Fun patterns</h3>
+    <div class="grid" id="patternGrid"></div>
+   </div>
+
+   <div class="tab" id="tab-stickers" hidden>
+    <h2>Add some stickers!</h2>
+    <p class="hint">Tap a sticker to add it. Drag it on the watch to move it. Use two fingers to make it bigger, smaller, or turn it.</p>
+    <div class="stickers" id="stickerGrid"></div>
+   </div>
+
+   <div class="tab" id="tab-text" hidden>
+    <h2>Add your words</h2>
+    <label for="newText">What do you want to say?</label>
+    <textarea id="newText" maxlength="100" placeholder="You are awesome!"></textarea>
+    <button id="addTextBtn" class="primary full" style="margin-top:10px" type="button">➕ Add text</button>
+    <div class="card">
+     <h3>My Name</h3>
+     <label for="nameInput">Your name</label>
+     <input id="nameInput" maxlength="24" placeholder="Type your name" autocomplete="off">
+     <button id="addNameBtn" class="yellow full" style="margin-top:10px" type="button">😊 Add My Name</button>
+    </div>
+    <p class="hint">Tap any words on your watch to change their font, color, outline, or shadow.</p>
+   </div>
+
+   <div class="tab" id="tab-pictures" hidden>
+    <h2>Use your own picture</h2>
+    <div class="callout">✨ Want a picture made with AI? Ask your assistant in chat, save the picture to your device, and upload it here.</div>
+    <label class="upload-label" for="fileInput"><span style="font-size:34px">🖼️</span>Upload a picture<small>Choose from Photos or Files</small><input class="file-input" type="file" id="fileInput" accept="image/*"></label>
+    <h3>Add pictures as…</h3>
+    <div class="mode-grid">
+     <button type="button" id="uploadFill" class="mode active">Full watch picture</button>
+     <button type="button" id="uploadSmall" class="mode">Small picture</button>
+    </div>
+    <p class="hint">A full watch picture fills the screen and may trim the edges. You can still move, resize, and rotate it afterward.</p>
+    <div id="pictureControls" hidden class="card">
+     <h3>Selected picture</h3>
+     <div class="row"><button type="button" id="fillBtn" class="primary">✂️ Crop to fill</button><button type="button" id="fitBtn">Show whole picture</button></div>
+    </div>
+    <p class="hint">Your pictures stay in this browser. They are not sent anywhere.</p>
+   </div>
+
+   <div class="tab" id="tab-edit" hidden>
+    <h2>Edit your item</h2>
+    <div id="editEmpty" class="empty">Tap a sticker, words, or a picture on your watch to edit it.</div>
+    <div id="editContent">
+     <div id="textControls">
+      <label for="editText">Words</label><textarea id="editText" maxlength="100"></textarea>
+      <label>Font</label><div class="font-grid" id="fontGrid"></div>
+      <label>Text color</label><div class="swatches" id="textColors"></div>
+      <label for="textCustom">My own text color</label><input type="color" id="textCustom" value="#ffffff">
+      <div class="row">
+       <label class="check"><input type="checkbox" id="outlineToggle"> Outline</label>
+       <label class="check"><input type="checkbox" id="shadowToggle"> Shadow</label>
+      </div>
+      <label for="outlineColor">Outline / shadow color</label><input type="color" id="outlineColor" value="#30234f">
+      <hr class="sep">
+     </div>
+     <div id="editPictureControls" hidden>
+      <div class="row"><button type="button" id="editFillBtn" class="primary">✂️ Crop to fill</button><button type="button" id="editFitBtn">Show whole picture</button></div>
+      <hr class="sep">
+     </div>
+     <div class="slider-row"><label for="sizeRange">Size <output id="sizeOut"></output></label><input type="range" id="sizeRange" min="15" max="1200" step="1"></div>
+     <div class="slider-row"><label for="rotateRange">Rotate <output id="rotateOut"></output></label><input type="range" id="rotateRange" min="-180" max="180" step="1"></div>
+     <div class="row" style="margin-top:6px"><button type="button" id="rotateLeft">↶ Turn left</button><button type="button" id="rotateRight">↷ Turn right</button></div>
+     <h3>Nudge</h3>
+     <div class="nudge"><button type="button" data-nudge="-3,0" aria-label="Move left">←</button><button type="button" data-nudge="0,-3" aria-label="Move up">↑</button><button type="button" data-nudge="0,3" aria-label="Move down">↓</button><button type="button" data-nudge="3,0" aria-label="Move right">→</button><button type="button" id="centerBtn" style="font-size:14px">Center</button></div>
+          <div class="slider-row"><label for="opacityRange">Opacity <output id="opacityOut"></output></label><input type="range" id="opacityRange" min="10" max="100" step="1"></div>
+    </div>
+    <h3>Layers <span style="font-weight:500;color:#66577e">(top first)</span></h3>
+    <div class="layer-list" id="layerList"></div>
+   </div>
+
+   <div class="tab" id="tab-saved" hidden>
+    <div class="panel-title"><h2>My Faces</h2><button type="button" id="gallerySave" class="primary">💾 Save</button></div>
+    <p class="hint">Saved on this device and in this browser. Your current work is also kept as a draft.</p>
+    <div class="grid two" id="savedGrid"></div>
+   </div>
+  </div>
+  <div class="selected-bar">
+   <span id="selectedName">Tap something on the watch to select it</span>
+   <button type="button" id="editSelected" hidden>Edit item</button>
+   <button type="button" id="layersBtn">Layers</button>
+  </div>
+ </section>
+</main>
+<dialog id="modal"><div class="dialog-inner"><div class="dialog-head"><h2 id="modalTitle"></h2><button type="button" id="modalClose" class="close" aria-label="Close">✕</button></div><div id="modalBody"></div></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const STORE = "watchface_maker_v1";
+const DRAFT = "watchface_maker_v1_draft";
+const SIZES = {"41":{w:352,h:430},"45":{w:396,h:484}};
+const W = 400, H = 489;
+const COLORS = ["#ffffff","#30234f","#171525","#ff3f52","#ff8a32","#ffd84d","#43c96b","#159c91","#35c9ed","#2878f0","#7138e8","#ff70b7"];
+const GRADIENTS = {
+ sunset:{name:"Sunset",colors:["#5424a8","#ed478c","#ff8952","#ffdb70"]},
+ galaxy:{name:"Galaxy",colors:["#100d36","#382078","#8d32a8","#17265f"]},
+ ocean:{name:"Ocean",colors:["#083b9c","#087ebc","#09bfc4","#8cf1d0"]},
+ neon:{name:"Neon",colors:["#260c64","#c51bdb","#ff287e","#00c8e8"]},
+ rainbow:{name:"Rainbow",colors:["#ff5d65","#ffa33d","#ffe65b","#62d879","#45b9f5","#8d6cf2"]}
+};
+const FONTS = {
+ bold:{name:"Bold",css:'700','family':'"Luckiest Guy", "Arial Black", Impact, sans-serif'},
+ bubble:{name:"Bubble",css:'400',family:'"Chewy", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif'},
+ comic:{name:"Comic",css:'400',family:'Bangers, "Marker Felt", "Comic Sans MS", sans-serif'},
+ cursive:{name:"Cursive",css:'400',family:'Pacifico, "Snell Roundhand", cursive'},
+ pixel:{name:"Pixel",css:'400',family:'"Press Start 2P", Menlo, monospace'},
+ hand:{name:"Handwriting",css:'700',family:'"Comic Relief", Chalkboard, "Chalkboard SE", "Comic Sans MS", cursive'},
+ plain:{name:"Simple",css:'700',family:'Fredoka, "Trebuchet MS", system-ui, sans-serif'}
+};
+const PATTERNS = {
+ stars:{name:"Stars",base:{kind:"solid",color:"#352078"}},
+ stripes:{name:"Stripes",base:{kind:"solid",color:"#ff70b7"}},
+ dots:{name:"Polka dots",base:{kind:"solid",color:"#2878f0"}},
+ lightning:{name:"Lightning",base:{kind:"solid",color:"#27204f"}},
+ football:{name:"Football field",base:{kind:"solid",color:"#299e55"}}
+};
+let uidCounter=0;
+const uid = () => Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9)+"-"+(++uidCounter).toString(36);
+const clone = o => JSON.parse(JSON.stringify(o));
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const normAngle=a=>{a=((a+180)%360+360)%360-180;return Math.round(a*100)/100;};
+
+function ellipse(c,x,y,rx,ry,fill,stroke=null,lw=3){
+ c.beginPath();c.ellipse(x,y,Math.abs(rx),Math.abs(ry),0,0,Math.PI*2);
+ if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke();}
+}
+function circle(c,x,y,r,fill,stroke=null,lw=3){ellipse(c,x,y,r,r,fill,stroke,lw);}
+function poly(c,pts,fill,stroke=null,lw=3){
+ c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();
+ if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.lineJoin="round";c.stroke();}
+}
+function rr(c,x,y,w,h,r,fill,stroke=null,lw=3){
+ c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);
+ c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);
+ c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();
+ if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke();}
+}
+function line(c,pts,color,lw=3){
+ c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));
+ c.strokeStyle=color;c.lineWidth=lw;c.lineCap="round";c.lineJoin="round";c.stroke();
+}
+function path(c,d,fill,stroke=null,lw=3){
+ const p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p);}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.lineJoin="round";c.lineCap="round";c.stroke(p);}
+}
+function star(c,x,y,r,fill,stroke=null,inner=.45,n=5,rot=-Math.PI/2){
+ const pts=[];for(let i=0;i<n*2;i++){let a=rot+i*Math.PI/n,rad=i%2?r*inner:r;pts.push([x+Math.cos(a)*rad,y+Math.sin(a)*rad]);}
+ poly(c,pts,fill,stroke,3);
+}
+function bolt(c,x,y,s,fill="#ffda35",stroke="#ffffff"){
+ c.save();c.translate(x,y);c.scale(s/100,s/100);
+ poly(c,[[8,-48],[-32,7],[-5,7],[-15,48],[34,-15],[7,-15],[23,-48]],fill,stroke,3);
+ c.restore();
+}
+const INK="#34264e";
+const vectors={
+ football:{name:"Football",draw(c){
+  c.save();c.rotate(-.65);
+  path(c,"M-47,0 C-27,-40 27,-40 47,0 C27,40 -27,40 -47,0Z","#a9572c",INK,3.5);
+  line(c,[[-28,-19],[-29,0],[-28,19]],"#fff5df",6);line(c,[[28,-19],[29,0],[28,19]],"#fff5df",6);
+  line(c,[[-14,0],[14,0]],"#fff",4);
+  for(let x=-10;x<=10;x+=10)line(c,[[x,-7],[x,7]],"#fff",3);
+  c.restore();
+ }},
+ trophy:{name:"Trophy",draw(c){
+  path(c,"M-26,-30 H-44 V-13 Q-43,12 -17,13 M26,-30 H44 V-13 Q43,12 17,13",null,INK,13);
+  path(c,"M-26,-30 H-44 V-13 Q-43,12 -17,13 M26,-30 H44 V-13 Q43,12 17,13",null,"#ffc52e",7);
+  path(c,"M-30,-40 H30 V-8 Q29,19 0,23 Q-29,19 -30,-8Z","#ffd440",INK,3.5);
+  rr(c,-7,20,14,14,3,"#f5ae20",INK,3);rr(c,-26,33,52,13,4,"#ffcb35",INK,3);
+  star(c,0,-10,15,"#fff8d5");line(c,[[-20,-30],[-20,-10]],"#fff5ad",5);
+ }},
+ lightning:{name:"Lightning",draw(c){bolt(c,0,0,98,"#ffdc32",INK);}},
+ star:{name:"Star",draw(c){star(c,0,1,47,"#ffd83d",INK);ellipse(c,-10,-3,3,4,INK);ellipse(c,10,-3,3,4,INK);path(c,"M-8,7 Q0,16 8,7",null,INK,3);}},
+ sparkle:{name:"Sparkle",draw(c){star(c,-5,3,43,"#fff4a3",INK,.25,4);star(c,33,-29,13,"#ff9ed0",INK,.3,4);}},
+ rocket:{name:"Rocket",draw(c){
+  c.save();c.rotate(.55);
+  path(c,"M-12,27 Q0,64 13,27Z","#ff9c32",INK,3);
+  path(c,"M-17,0 L-36,28 L-32,39 L-10,27 M17,0 L36,28 L32,39 L10,27","#ff5c70",INK,3);
+  path(c,"M0,-48 C29,-25 25,12 18,29 H-18 C-25,12 -29,-25 0,-48Z","#f8f7ff",INK,3.5);
+  path(c,"M0,-48 C14,-37 20,-26 22,-17 H-22 C-20,-26 -14,-37 0,-48Z","#ff5c70",INK,3);
+  circle(c,0,-1,12,"#42c7ed",INK,3.5);circle(c,-3,-5,4,"#d8faff");
+  c.restore();
+ }},
+ panther:{name:"Panther",draw(c){
+  poly(c,[[-43,-8],[-43,-44],[-12,-28]],"#393453",INK,3);
+  poly(c,[[43,-8],[43,-44],[12,-28]],"#393453",INK,3);
+  poly(c,[[-35,-20],[-35,-34],[-22,-26]],"#b58cce");poly(c,[[35,-20],[35,-34],[22,-26]],"#b58cce");
+  path(c,"M-40,-15 Q-30,-36 0,-33 Q32,-36 41,-15 L46,2 L38,10 L44,18 Q32,42 0,43 Q-32,42 -44,18 L-38,10 L-46,2Z","#393453","#c8b7ed",3);
+  ellipse(c,-18,-6,12,10,"#c8f75a");ellipse(c,18,-6,12,10,"#c8f75a");
+  ellipse(c,-17,-6,4,8,INK);ellipse(c,17,-6,4,8,INK);
+  ellipse(c,-10,19,13,10,"#625879");ellipse(c,10,19,13,10,"#625879");
+  poly(c,[[-8,10],[8,10],[0,19]],"#ff9fca");
+  path(c,"M0,19 V24 M-11,26 Q0,34 11,26",null,"#f5eaff",2.5);
+  line(c,[[-27,15],[-49,12]],"#eee",2);line(c,[[27,15],[49,12]],"#eee",2);
+ }},
+ dino:{name:"Dinosaur",draw(c){
+  poly(c,[[-29,4],[-48,-8],[-34,26],[-12,34]],"#52bb69",INK,3);
+  poly(c,[[-22,-2],[-25,-18],[-12,-12],[-10,-29],[1,-18],[5,-32],[15,-18]],"#ffc83d",INK,3);
+  ellipse(c,-7,15,28,28,"#52bb69",INK,3);
+  rr(c,-26,30,18,17,6,"#52bb69",INK,3);rr(c,8,30,18,17,6,"#52bb69",INK,3);
+  ellipse(c,0,20,15,21,"#d8f5a0");
+  path(c,"M-3,8 L1,-23 Q3,-43 25,-41 Q46,-40 46,-22 V-10 Q45,0 29,0 H20 L18,16Z","#52bb69",INK,3);
+  circle(c,22,-26,5,"#fff");circle(c,24,-26,2.7,INK);circle(c,39,-16,1.8,INK);
+  path(c,"M27,-9 H40",null,INK,2.5);line(c,[[15,12],[29,17],[34,12]],"#286d49",6);
+  circle(c,-23,12,4,"#329952");circle(c,-20,25,3,"#329952");
+ }},
+ car:{name:"Race car",draw(c){
+  rr(c,-48,-23,13,8,2,"#ffcf36",INK,2);line(c,[[-40,-18],[-36,0]],INK,5);
+  path(c,"M-44,17 V-3 L-23,-7 L-10,-27 H15 L31,-7 L46,0 V18Z","#ff494f",INK,3.5);
+  poly(c,[[-7,-21],[11,-21],[23,-7],[-19,-7]],"#a9edff",INK,3);
+  line(c,[[2,-22],[2,-7]],INK,3);
+  line(c,[[-39,4],[41,4]],"#ffe15a",5);
+  circle(c,-25,19,14,INK,"#252230",2);circle(c,28,19,14,INK,"#252230",2);
+  circle(c,-25,19,6,"#e4e2ef");circle(c,28,19,6,"#e4e2ef");
+  rr(c,36,-2,10,7,2,"#fff5b5");
+ }},
+ brick:{name:"Toy brick",draw(c){
+  poly(c,[[-44,-15],[-17,-32],[44,-18],[20,0]],"#ff8180",INK,3);
+  poly(c,[[-44,-15],[20,0],[20,43],[-44,26]],"#f0444d",INK,3);
+  poly(c,[[20,0],[44,-18],[44,24],[20,43]],"#c92d40",INK,3);
+  [[-23,-18],[-3,-24],[0,-10],[23,-16]].forEach(([x,y])=>{
+   c.fillStyle="#ef5255";c.fillRect(x-7,y-10,14,11);
+   path(c,"M"+(x-7)+","+(y-10)+" V"+y+" Q"+x+","+(y+7)+" "+(x+7)+","+y+" V"+(y-10),null,INK,2.5);
+   ellipse(c,x,y-10,7,4,"#ff9b91",INK,2.5);
+  });
+ }},
+ block:{name:"Grass block",draw(c){
+  poly(c,[[0,-46],[45,-23],[0,1],[-45,-23]],"#79d64e",INK,3);
+  poly(c,[[-45,-23],[0,1],[0,47],[-45,23]],"#a96c3d",INK,3);
+  poly(c,[[0,1],[45,-23],[45,23],[0,47]],"#82502f",INK,3);
+  poly(c,[[-45,-23],[0,1],[0,16],[-10,11],[-10,3],[-23,-3],[-23,7],[-34,1],[-34,-5],[-45,-10]],"#56b83b");
+  poly(c,[[0,1],[45,-23],[45,-9],[35,-4],[35,6],[24,12],[24,3],[12,9],[12,17],[0,23]],"#409d32");
+  poly(c,[[-29,12],[-20,17],[-20,27],[-29,22]],"#c58a51");
+  poly(c,[[18,23],[28,18],[28,28],[18,33]],"#a66b40");
+  poly(c,[[-4,-34],[7,-29],[-4,-23],[-15,-29]],"#9be66b");
+ }},
+ sun:{name:"Sun",draw(c){
+  for(let i=0;i<12;i++){c.save();c.rotate(i*Math.PI/6);line(c,[[0,-34],[0,-45]],"#ffad20",8);c.restore();}
+  circle(c,0,0,30,"#ffda40",INK,3);circle(c,-10,-5,3.5,INK);circle(c,10,-5,3.5,INK);
+  path(c,"M-12,6 Q0,21 12,6",null,INK,3);circle(c,-19,5,5,"#ffad44");circle(c,19,5,5,"#ffad44");
+ }},
+ moon:{name:"Moon",draw(c){
+  path(c,"M19,-43 C-35,-48 -53,15 -15,40 C7,54 34,39 43,20 C4,34 -16,-9 19,-43Z","#ffe680",INK,3.5);
+  star(c,29,-19,12,"#fff4b5",INK,.45);
+  path(c,"M-24,3 Q-19,7 -14,4",null,INK,3);path(c,"M-19,23 Q-11,30 -4,25",null,INK,3);
+ }},
+ heart:{name:"Heart",draw(c){
+  path(c,"M0,42 C-12,32 -47,7 -44,-18 C-41,-45 -13,-49 0,-27 C15,-49 42,-44 45,-18 C48,7 13,32 0,42Z","#ff527f",INK,3.5);
+  path(c,"M-29,-17 Q-29,-30 -17,-29",null,"#ffc0d2",6);
+ }},
+ fire:{name:"Fire",draw(c){
+  path(c,"M3,-47 C12,-20 39,-13 39,15 C39,53 -36,56 -41,18 C-43,-1 -29,-17 -23,-27 C-23,-9 -16,-6 -13,-7 C-2,-21 6,-29 3,-47Z","#ff6e2d",INK,3.5);
+  path(c,"M2,-12 C5,5 24,10 22,25 C20,48 -22,47 -24,26 C-25,12 -12,3 -9,-4 C-8,8 -3,9 2,-12Z","#ffe456");
+ }},
+ crown:{name:"Crown",draw(c){
+  poly(c,[[-39,-23],[-20,-3],[0,-36],[20,-3],[39,-23],[30,29],[-30,29]],"#ffd13b",INK,3.5);
+  rr(c,-31,29,62,12,4,"#f5ad23",INK,3);
+  circle(c,-39,-27,6,"#ff6e9e",INK,2);circle(c,0,-40,6,"#45c8eb",INK,2);circle(c,39,-27,6,"#ff6e9e",INK,2);
+  circle(c,0,10,9,"#ff527f",INK,2);circle(c,-22,13,5,"#38b8e8");circle(c,22,13,5,"#38b8e8");
+ }},
+ game:{name:"Controller",draw(c){
+  path(c,"M-28,-27 Q-43,-25 -46,-3 L-49,25 Q-47,43 -32,37 L-16,20 H16 L32,37 Q47,43 49,25 L46,-3 Q43,-25 28,-27Z","#8c65ee",INK,3.5);
+  rr(c,-34,-6,27,9,2,"#fff");rr(c,-25,-15,9,27,2,"#fff");
+  circle(c,25,-11,5,"#ffe15b");circle(c,34,0,5,"#ff7094");circle(c,16,0,5,"#7ce6f5");circle(c,25,11,5,"#a5ef78");
+  line(c,[[-5,-13],[5,-13]],INK,3);
+ }},
+ planet:{name:"Planet",draw(c){
+  c.save();c.rotate(-.35);ellipse(c,0,0,49,16,null,INK,11);ellipse(c,0,0,49,16,null,"#ffcf6b",6);
+  circle(c,0,0,31,"#55bce9",INK,3);
+  path(c,"M-27,-13 Q0,-28 28,-8 M-30,8 Q0,-4 30,11",null,"#368bd0",6);
+  path(c,"M-48,0 Q-40,19 0,16 Q40,14 48,-2",null,INK,10);
+  path(c,"M-48,0 Q-40,19 0,16 Q40,14 48,-2",null,"#ffcf6b",5);c.restore();
+ }},
+ chequer:{name:"Racing flag",draw(c){
+  line(c,[[-32,46],[-32,-40]],INK,7);
+  for(let y=0;y<4;y++)for(let x=0;x<5;x++){c.fillStyle=(x+y)%2?"#34264e":"#fff";c.fillRect(-29+x*14,-39+y*14,14,14);}
+  c.strokeStyle=INK;c.lineWidth=3;c.strokeRect(-29,-39,70,56);
+ }}
+};
+const emojis=[
+ ["cat","😺","Cat"],["blackcat","🐈‍⬛","Black cat"],["rex","🦖","T-Rex"],["soccer","⚽","Soccer"],["basketball","🏀","Basketball"],
+ ["alien","👾","Alien"],["robot","🤖","Robot"],["astronaut","🧑‍🚀","Astronaut"],["ufo","🛸","UFO"],["earth","🌍","Earth"],
+ ["comet","☄️","Comet"],["medal","🥇","Medal"],["dragon","🐲","Dragon"],["shark","🦈","Shark"],["tiger","🐯","Tiger"],
+ ["dog","🐶","Dog"],["unicorn","🦄","Unicorn"],["turtle","🐢","Turtle"],["octopus","🐙","Octopus"],["frog","🐸","Frog"],
+ ["cool","😎","Cool smile"],["happy","🤩","Amazing"],["laugh","😂","Funny"],["pizza","🍕","Pizza"],["donut","🍩","Donut"],
+ ["icecream","🍦","Ice cream"],["watermelon","🍉","Watermelon"],["rainbow","🌈","Rainbow"],["snow","❄️","Snowflake"],
+ ["music","🎵","Music"],["gift","🎁","Present"],["balloon","🎈","Balloon"],["gem","💎","Gem"],["shield","🛡️","Shield"],
+ ["palm","🌴","Palm tree"],["flower","🌻","Sunflower"],["bike","🚲","Bike"],["plane","✈️","Airplane"]
+];
+const STICKERS={...vectors};
+emojis.forEach(([id,emoji,name])=>STICKERS[id]={name,emoji,draw(c){
+ c.font='76px "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif';
+ c.textAlign="center";c.textBaseline="middle";c.fillStyle=INK;c.fillText(emoji,0,3);
+}});
+
+function background(c,bg){
+ c.save();
+ let base=bg.color||"#7138e8";
+ if(bg.pattern&&PATTERNS[bg.pattern])base=bg.color||PATTERNS[bg.pattern].base.color;
+ c.fillStyle=base;
+ if(bg.kind==="gradient"&&GRADIENTS[bg.gradient]){
+  const g=c.createLinearGradient(0,0,W*.65,H);
+  const cols=GRADIENTS[bg.gradient].colors;
+  cols.forEach((col,i)=>g.addColorStop(i/(cols.length-1),col));c.fillStyle=g;
+ }
+ c.fillRect(0,0,W,H);
+ let seed=12345;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ if(bg.kind==="gradient"&&bg.gradient==="galaxy"&&!bg.pattern){
+  for(let i=0;i<65;i++){c.globalAlpha=.35+rnd()*.65;circle(c,rnd()*W,rnd()*H,.6+rnd()*1.8,"#fff");}
+  c.globalAlpha=1;
+ }
+ if(bg.pattern==="stars"){
+  for(let i=0;i<42;i++){const x=rnd()*W,y=rnd()*H;star(c,x,y,3+rnd()*10,i%3===0?"#fff5cc":"#ffe16a");}
+ }else if(bg.pattern==="stripes"){
+  c.save();c.rotate(-.35);c.fillStyle="#ffffff55";
+  for(let x=-300;x<800;x+=56)c.fillRect(x,-200,26,1000);c.restore();
+ }else if(bg.pattern==="dots"){
+  for(let y=0,row=0;y<H+40;y+=48,row++)for(let x=0;x<W+50;x+=48)circle(c,x+(row%2?24:0),y,10,"#ffffff88");
+ }else if(bg.pattern==="lightning"){
+  for(let y=0,row=0;y<H+80;y+=92,row++)for(let x=0;x<W+80;x+=85)bolt(c,x+(row%2?40:5),y+20,40,"#ffdc32",null);
+ }else if(bg.pattern==="football"){
+  for(let y=0;y<H;y+=49){c.fillStyle=Math.round(y/49)%2?"#2da65a":"#258f4c";c.fillRect(0,y,W,50);}
+  c.strokeStyle="#ffffffd9";c.lineWidth=3;c.strokeRect(28,22,W-56,H-44);
+  for(let y=71;y<H-30;y+=49.5){line(c,[[28,y],[W-28,y]],"#ffffffaa",3);}
+  for(let y=30;y<H-25;y+=12){line(c,[[132,y],[140,y]],"#ffffff99",2);line(c,[[260,y],[268,y]],"#ffffff99",2);}
+  c.fillStyle="#fff";c.font='700 24px Fredoka, sans-serif';c.textAlign="center";c.textBaseline="middle";
+  [10,20,30,40,50,40,30,20,10].forEach((n,i)=>{c.fillText(String(n),65,85+i*40);c.fillText(String(n),335,85+i*40);});
+ }
+ c.restore();
+}
+
+const assets=Object.create(null);
+const images=Object.create(null);
+function loadImage(src){
+ return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error("Could not open this picture."));im.src=src;});
+}
+let renderQueued=false;
+function ensureAsset(id,src){
+ if(!id||typeof src!=="string"||!/^data:image\/(png|jpeg|webp|gif);/i.test(src))return;
+ assets[id]=src;
+ if(!images[id]){
+  const im=new Image();images[id]=im;
+  im.onload=()=>{requestRender();if(typeof refreshThumbnails==="function")refreshThumbnails();};
+  im.src=src;
+ }
+}
+function addAssets(obj){if(obj&&typeof obj==="object")Object.entries(obj).forEach(([k,v])=>ensureAsset(k,v));}
+
+const measure=document.createElement("canvas").getContext("2d");
+function itemSize(it){
+ if(it.type==="image"){
+  const ratio=it.ratio||1;
+  return {w:it.size*ratio,h:it.size};
+ }
+ if(it.type==="text"){
+  const f=FONTS[it.font]||FONTS.bold;
+  measure.font=f.css+" "+it.size+"px "+f.family;
+  const lines=String(it.text||" ").split("\n");
+  const width=Math.max(it.size*.4,...lines.map(l=>measure.measureText(l).width));
+  const extra=it.outline?it.size*.18:0;
+  return {w:width+extra,h:lines.length*it.size*1.15+extra};
+ }
+ return {w:it.size,h:it.size};
+}
+function drawItem(c,it){
+ c.save();c.translate(it.x,it.y);c.rotate((it.rotation||0)*Math.PI/180);c.globalAlpha=it.opacity==null?1:it.opacity;
+ if(it.type==="sticker"){
+  const s=STICKERS[it.sticker];if(s){c.scale(it.size/100,it.size/100);s.draw(c);}
+ }else if(it.type==="image"){
+  const im=images[it.asset],d=itemSize(it);
+  if(im&&im.complete&&im.naturalWidth)c.drawImage(im,-d.w/2,-d.h/2,d.w,d.h);
+  else rr(c,-d.w/2,-d.h/2,d.w,d.h,8,"#ddd");
+ }else if(it.type==="fn"){
+  c.scale(it.size/100,it.size/100);c.scale(.72,.72);c.transform(1,0,-.12,1,0,0);
+  c.font='700 88px "Luckiest Guy", "Arial Black", Impact, sans-serif';c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";
+  [["F",-27,"#ff354f"],["N",29,"#218cff"]].forEach(([letter,x,color])=>{
+   c.lineWidth=13;c.strokeStyle="#251543";c.strokeText(letter,x,5);c.strokeStyle="#fff";c.lineWidth=8;c.strokeText(letter,x,0);
+   c.fillStyle=color;c.fillText(letter,x,0);
+  });
+ }else if(it.type==="text"){
+  const f=FONTS[it.font]||FONTS.bold;
+  c.font=f.css+" "+it.size+"px "+f.family;c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";
+  const lines=String(it.text||"").split("\n");
+  lines.forEach((l,i)=>{
+   const y=(i-(lines.length-1)/2)*it.size*1.15+it.size*.03;
+   c.save();
+   if(it.shadow){c.shadowColor=it.outlineColor||INK;c.shadowBlur=Math.max(2,it.size*.08);c.shadowOffsetX=it.size*.06;c.shadowOffsetY=it.size*.1;}
+   if(it.outline){c.strokeStyle=it.outlineColor||INK;c.lineWidth=Math.max(2,it.size*.16);c.strokeText(l,0,y);}
+   c.fillStyle=it.color||"#fff";c.fillText(l,0,y);c.restore();
+  });
+ }
+ c.restore();
+}
+function renderDesign(canvas,design,w,h){
+ canvas.width=w;canvas.height=h;
+ const c=canvas.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);
+ c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.scale(w/W,h/H);
+ background(c,design.bg);design.items.forEach(it=>drawItem(c,it));c.restore();
+}
+function S(sticker,x,y,size,rotation=0){return {id:uid(),type:"sticker",sticker,x,y,size,rotation,opacity:1};}
+function T(text,x,y,size,color="#ffffff",font="bold",extra={}){return {id:uid(),type:"text",text,x,y,size,rotation:0,color,font,outline:true,shadow:true,outlineColor:INK,opacity:1,...extra};}
+const grad=g=>({kind:"gradient",gradient:g});
+const pat=p=>({kind:"solid",color:PATTERNS[p].base.color,pattern:p});
+const TEMPLATES=[
+ {name:"Football Star",make:()=>({bg:pat("football"),items:[S("star",65,190,65,-15),S("star",337,350,60,12),S("football",195,270,205,-8),S("trophy",302,190,85,12),T("FOOTBALL",200,390,62,"#ffffff"),T("STAR!",200,443,48,"#ffda35")]})},
+ {name:"Space Explorer",make:()=>({bg:grad("galaxy"),items:[S("planet",104,153,115,-10),S("moon",340,180,62,12),S("rocket",213,270,190,8),S("sparkle",62,337,50),S("alien",337,330,64,10),T("SPACE EXPLORER",200,422,34,"#a9f3ff","bubble",{})]})},
+ {name:"Galaxy Lightning",make:()=>({bg:pat("stars"),items:[S("lightning",200,265,240,8),S("fire",78,352,86,-15),S("panther",320,350,100,12),S("sparkle",84,164,62),T("SUPER POWER",200,439,49,"#ffffff","comic")]})},
+ {name:"Brick Builder",make:()=>({bg:grad("ocean"),items:[S("sun",78,132,85),S("block",138,270,145,-5),S("brick",277,255,140,6),S("block",246,345,100,0),S("dino",320,350,100),T("BUILD & PLAY",200,439,52,"#ffdd4c","bubble")]})},
+ {name:"FIGHTNITE",make:()=>({bg:pat("stars"),items:[S("lightning",65,175,100,-22),S("lightning",332,350,105,20),{id:uid(),type:"fn",x:200,y:245,size:215,rotation:-7,opacity:1},S("lightning",211,358,85,6),T("FIGHTNITE",200,438,52,"#ffdc32","bold"),S("sparkle",91,354,45),S("game",326,153,58,12)]})},
+ {name:"Race Day",make:()=>({bg:grad("sunset"),items:[S("chequer",115,167,105,-12),S("car",200,275,245,-4),S("trophy",320,164,82,12),S("fire",66,334,72),T("ZOOM!",200,420,83,"#ffffff","comic",{rotation:-5})]})},
+ {name:"Dino Party",make:()=>({bg:grad("rainbow"),items:[S("heart",76,158,67,-15),S("crown",285,153,85,12),S("dino",200,278,205),S("star",74,340,65),S("cat",327,330,80),T("ROAR!",200,428,76,"#ffffff","bubble")]})}
+];
+function newDesign(index=0,size="45"){return {size,name:TEMPLATES[index].name,...TEMPLATES[index].make()};}
+
+
+let state=newDesign(4), selected=null, activeTab="templates", currentSavedId=null;
+let undoStack=[],redoStack=[],committed="";
+let draftTimer=null,toastTimer=null,uploadMode="fill",playerName="";
+const canvas=$("editor"),guideCanvas=$("guides");
+
+function toast(message){
+ const modal=$("modal");
+ let t=$("toast");
+ // A modal dialog is in the top layer, so place notifications inside it when open.
+ if(modal.open){modal.appendChild(t);}else{document.body.appendChild(t);}
+ t.textContent=message;t.hidden=false;clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.hidden=true,3500);
+}
+function validDesign(d){return d&&typeof d==="object"&&d.bg&&typeof d.bg==="object"&&Array.isArray(d.items);}
+function readStore(){
+ const raw=localStorage.getItem(STORE);
+ if(raw===null)return {version:1,faces:[]};
+ let data;
+ try{data=JSON.parse(raw);}catch(e){throw new Error("Your saved faces could not be read. They have not been changed.");}
+ if(!data||typeof data!=="object"||Array.isArray(data)||!Array.isArray(data.faces))throw new Error("Your saved faces could not be read. They have not been changed.");
+ return data;
+}
+function pickAssets(design){
+ const out={};
+ design.items.forEach(it=>{if(it.type==="image"&&assets[it.asset])out[it.asset]=assets[it.asset];});
+ return out;
+}
+function persistDraft(){
+ clearTimeout(draftTimer);draftTimer=null;
+ try{localStorage.setItem(DRAFT,JSON.stringify({version:1,design:state,assets:pickAssets(state),savedId:currentSavedId}));}
+ catch(e){toast("This device is out of storage. Your latest changes may not be kept after closing.");}
+}
+function scheduleDraft(){clearTimeout(draftTimer);draftTimer=setTimeout(persistDraft,250);}
+function commit(){
+ const now=JSON.stringify(state);
+ if(now!==committed){
+  undoStack.push(committed);if(undoStack.length>70)undoStack.shift();
+  redoStack=[];committed=now;scheduleDraft();
+ }
+ syncUI();requestRender();
+}
+function change(fn){commitPending();fn();commit();}
+function commitPending(){if(JSON.stringify(state)!==committed)commit();}
+function restore(str){
+ state=JSON.parse(str);if(!SIZES[state.size])state.size="45";
+ if(selected&&!state.items.some(i=>i.id===selected))selected=null;
+ committed=JSON.stringify(state);scheduleDraft();syncUI(true);layoutWatch();requestRender();
+}
+function undo(){
+ finishGesture();commitPending();
+ if(!undoStack.length)return;
+ redoStack.push(committed);restore(undoStack.pop());
+}
+function redo(){
+ finishGesture();commitPending();
+ if(!redoStack.length)return;
+ undoStack.push(committed);restore(redoStack.pop());
+}
+const getSelected=()=>state.items.find(i=>i.id===selected)||null;
+function labelOf(it){
+ if(!it)return "";
+ if(it.type==="sticker")return (STICKERS[it.sticker]||{}).name||"Sticker";
+ if(it.type==="text")return it.text.replace(/\n/g," ")||"Text";
+ if(it.type==="image")return it.name||"Picture";
+ if(it.type==="fn")return "FN lettering";
+ return "Item";
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function button(text,cls,fn){const b=el("button",cls,text);b.type="button";if(fn)b.addEventListener("click",fn);return b;}
+
+function setTab(tab){
+ activeTab=tab;
+ document.querySelectorAll(".tab").forEach(t=>t.hidden=t.id!=="tab-"+tab);
+ document.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));});
+ $("panelBody").scrollTop=0;
+ if(tab==="saved")renderSaved();
+ syncUI(true);
+}
+function select(id,edit=false){
+ selected=id;
+ if(edit&&id)setTab("edit");else syncUI(true);
+ requestRender();
+}
+function addItem(it,edit=false){
+ if(state.items.length>=100){toast("That's a lot of items! Delete one before adding another.");return;}
+ const overlapping=state.items.filter(i=>Math.abs(i.x-it.x)<2&&Math.abs(i.y-it.y)<2).length;
+ if(overlapping&&it.type!=="image"){it.x+=Math.min(overlapping,5)*12;it.y-=Math.min(overlapping,5)*10;}
+ change(()=>{state.items.push(it);selected=it.id;});
+ if(edit)setTab("edit");else syncUI(true);
+}
+function makeText(text){
+ const it=T(text,200,255,58);
+ const d=itemSize(it);
+ if(d.w>320)it.size=Math.max(15,Math.floor(it.size*320/d.w));
+ if(d.h>250)it.size=Math.max(15,Math.floor(it.size*250/d.h));
+ return it;
+}
+function doAction(action){
+ if(action==="edit"){setTab("edit");return;}
+ const it=getSelected();if(!it)return;
+ if(action==="duplicate"){
+  if(state.items.length>=100){toast("Delete an item before adding another.");return;}
+  change(()=>{const copy=clone(it);copy.id=uid();copy.x=clamp(copy.x+20,0,W);copy.y=clamp(copy.y+20,0,H);state.items.splice(state.items.indexOf(it)+1,0,copy);selected=copy.id;});
+ }else if(action==="delete"){
+  change(()=>{state.items=state.items.filter(i=>i.id!==it.id);selected=null;});
+ }else if(action==="forward"||action==="back"){
+  change(()=>{const i=state.items.indexOf(it),j=action==="forward"?i+1:i-1;if(j>=0&&j<state.items.length){[state.items[i],state.items[j]]=[state.items[j],state.items[i]];}});
+ }
+ syncUI(true);
+}
+
+const thumbnailJobs=[];
+function makeCanvasThumb(width,height){const c=document.createElement("canvas");c.width=width;c.height=height;return c;}
+function thumbButton(name,design,fn,cls=""){
+ const b=button("", "thumb "+cls,fn);
+ const c=makeCanvasThumb(200,245);c.setAttribute("aria-hidden","true");
+ renderDesign(c,design,200,245);b.append(c,el("span","caption",name));return b;
+}
+function buildBackgroundThumbnails(){
+ const g=$("gradientGrid"),p=$("patternGrid");g.replaceChildren();p.replaceChildren();
+ Object.entries(GRADIENTS).forEach(([id,v])=>{
+  const b=thumbButton(v.name,{bg:grad(id),items:[]},()=>change(()=>state.bg=grad(id)));
+  b.dataset.gradient=id;g.appendChild(b);
+ });
+ Object.entries(PATTERNS).forEach(([id,v])=>{
+  const b=thumbButton(v.name,{bg:pat(id),items:[]},()=>change(()=>state.bg=pat(id)));
+  b.dataset.pattern=id;p.appendChild(b);
+ });
+}
+function buildChoices(){
+ TEMPLATES.forEach((t,i)=>{
+  $("templateGrid").appendChild(thumbButton(t.name,newDesign(i),()=>{
+   change(()=>{state=newDesign(i,state.size);selected=null;currentSavedId=null;});
+   syncUI(true);toast(t.name+" is ready to edit!");
+  },"template"));
+ });
+ COLORS.forEach(color=>{
+  const b=button("","swatch",()=>change(()=>state.bg={kind:"solid",color}));
+  b.style.background=color;b.dataset.color=color;b.setAttribute("aria-label","Background color "+color);b.title=color;$("bgColors").appendChild(b);
+  const t=button("","swatch",()=>{const it=getSelected();if(it)change(()=>it.color=color);});
+  t.style.background=color;t.dataset.color=color;t.setAttribute("aria-label","Text color "+color);$("textColors").appendChild(t);
+ });
+ buildBackgroundThumbnails();
+ Object.entries(STICKERS).forEach(([id,s])=>{
+  const b=button("","sticker",()=>addItem(S(id,200,265,125)));
+  b.dataset.sticker=id;b.title=s.name;b.setAttribute("aria-label","Add "+s.name);
+  const c=makeCanvasThumb(112,112),ctx=c.getContext("2d");ctx.translate(56,56);ctx.scale(1.02,1.02);s.draw(ctx);
+  b.append(c,el("span","",s.name));$("stickerGrid").appendChild(b);
+ });
+ Object.entries(FONTS).forEach(([id,f])=>{
+  const b=button(f.name,"",()=>{const it=getSelected();if(it&&it.type==="text")change(()=>it.font=id);});
+  b.dataset.font=id;b.style.fontFamily=f.family;b.style.fontSize=id==="pixel"?"12px":"20px";
+  if(id==="pixel")b.style.fontSize="16px";
+  $("fontGrid").appendChild(b);
+ });
+}
+let thumbTimer;
+function refreshThumbnails(){
+ clearTimeout(thumbTimer);
+ thumbTimer=setTimeout(()=>{
+  document.querySelectorAll("#templateGrid canvas").forEach((c,i)=>{if(templateDesigns[i])renderDesign(c,templateDesigns[i],200,245);});
+  if(activeTab==="saved")renderSaved();
+ },80);
+}
+const templateDesigns=[];
+
+function setValue(id,value){const e=$(id);if(document.activeElement!==e)e.value=value;}
+function syncUI(force=false){
+ if(selected&&!getSelected())selected=null;
+ const it=getSelected();
+ $("undoBtn").disabled=!undoStack.length&&JSON.stringify(state)===committed;
+ $("redoBtn").disabled=!redoStack.length;
+ document.querySelectorAll("[data-action]").forEach(b=>b.disabled=!it);
+ document.querySelectorAll("[data-size]").forEach(b=>{const on=b.dataset.size===state.size;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
+ const sz=SIZES[state.size];$("dimensions").textContent=state.size+" mm · "+sz.w+" × "+sz.h+" px";
+ $("selectedName").textContent=it?"Selected: "+labelOf(it):"Tap something on the watch to select it";
+ $("editSelected").hidden=!it;
+ $("editEmpty").hidden=!!it;$("editContent").hidden=!it;
+ $("textControls").hidden=!it||it.type!=="text";
+ $("editPictureControls").hidden=!it||it.type!=="image";
+ $("pictureControls").hidden=!it||it.type!=="image";
+ const set=(id,v)=>{if(force)$(id).value=v;else setValue(id,v);};
+ if(it){
+  $("sizeRange").max=String(Math.max(1200,Math.ceil(it.size)));
+  set("sizeRange",Math.round(it.size));$("sizeOut").textContent=Math.round(it.size);
+  set("rotateRange",Math.round(it.rotation||0));$("rotateOut").textContent=Math.round(it.rotation||0)+"°";
+  set("opacityRange",Math.round((it.opacity==null?1:it.opacity)*100));$("opacityOut").textContent=Math.round((it.opacity==null?1:it.opacity)*100)+"%";
+  if(it.type==="text"){
+   set("editText",it.text);set("textCustom",it.color);set("outlineColor",it.outlineColor||INK);
+   $("outlineToggle").checked=!!it.outline;$("shadowToggle").checked=!!it.shadow;
+   document.querySelectorAll("[data-font]").forEach(b=>b.classList.toggle("active",b.dataset.font===it.font));
+   document.querySelectorAll("#textColors .swatch").forEach(b=>b.classList.toggle("active",b.dataset.color===it.color));
+  }
+ }
+ document.querySelectorAll("#bgColors .swatch").forEach(b=>b.classList.toggle("active",!state.bg.pattern&&state.bg.kind==="solid"&&b.dataset.color===state.bg.color));
+ document.querySelectorAll("[data-gradient]").forEach(b=>b.classList.toggle("active",!state.bg.pattern&&state.bg.kind==="gradient"&&b.dataset.gradient===state.bg.gradient));
+ document.querySelectorAll("[data-pattern]").forEach(b=>b.classList.toggle("active",b.dataset.pattern===state.bg.pattern));
+ if(activeTab==="edit"){
+  const list=$("layerList");list.replaceChildren();
+  [...state.items].reverse().forEach(item=>{
+   const b=button("","layer"+(item.id===selected?" active":""),()=>select(item.id,true));
+   b.append(el("span","",(item.type==="text"?"🔤 ":item.type==="image"?"🖼️ ":"⭐ ")+labelOf(item)));list.appendChild(b);
+  });
+  if(!state.items.length)list.appendChild(el("p","hint","No stickers, words, or pictures yet."));
+ }
+}
+function requestRender(){if(!renderQueued){renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;draw();});}}
+function handlePoints(it){
+ const d=itemSize(it),a=(it.rotation||0)*Math.PI/180;
+ const local=(x,y)=>({x:it.x+x*Math.cos(a)-y*Math.sin(a),y:it.y+x*Math.sin(a)+y*Math.cos(a)});
+ return {
+  corners:[local(-d.w/2,-d.h/2),local(d.w/2,-d.h/2),local(d.w/2,d.h/2),local(-d.w/2,d.h/2)],
+  resize:local(d.w/2,d.h/2),
+  rotate:local(0,-d.h/2-30)
+ };
+}
+function visibleHandle(p){return {x:clamp(p.x,17,W-17),y:clamp(p.y,17,H-17)};}
+function draw(){
+ const size=SIZES[state.size];
+ renderDesign(canvas,state,size.w*2,size.h*2);
+ if(guideCanvas.width!==canvas.width)guideCanvas.width=canvas.width;
+ if(guideCanvas.height!==canvas.height)guideCanvas.height=canvas.height;
+ const c=guideCanvas.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,guideCanvas.width,guideCanvas.height);c.scale(guideCanvas.width/W,guideCanvas.height/H);
+ const show=$("guidesToggle").checked;
+ $("clock").hidden=!$("clockToggle").checked;
+ if(show){
+  c.save();c.shadowColor="#00000099";c.shadowBlur=2;
+  c.setLineDash([7,6]);c.lineWidth=2;c.strokeStyle="#ffffffdd";
+  rr(c,22,96,W-44,H-118,35,null,"#ffffffdd",2);
+  c.setLineDash([5,5]);rr(c,195,17,183,76,18,"#21143d33","#fff2a6",2);
+  c.restore();
+ }
+ const it=getSelected();
+ if(it){
+  const hp=handlePoints(it);
+  c.save();c.beginPath();hp.corners.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();
+  c.setLineDash([]);c.strokeStyle="#24143f";c.lineWidth=5;c.stroke();c.strokeStyle="#fff";c.lineWidth=2.5;c.stroke();
+  const top={x:(hp.corners[0].x+hp.corners[1].x)/2,y:(hp.corners[0].y+hp.corners[1].y)/2};
+  const ro=visibleHandle(hp.rotate),re=visibleHandle(hp.resize);
+  line(c,[[top.x,top.y],[ro.x,ro.y]],"#fff",2);
+  circle(c,ro.x,ro.y,14,"#7138e8","#fff",3);
+  c.fillStyle="#fff";c.font="700 21px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("↻",ro.x,ro.y);
+  circle(c,re.x,re.y,14,"#ffd84d","#34264e",3);
+  line(c,[[re.x-5,re.y+5],[re.x+5,re.y-5]],INK,3);
+  c.restore();
+ }
+}
+function layoutWatch(){
+ const area=$("watchArea"),watch=$("watch"),sz=SIZES[state.size];
+ const cs=getComputedStyle(watch);
+ const px=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);
+ const py=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth);
+ const ac=getComputedStyle(area);
+ const aw=area.clientWidth-parseFloat(ac.paddingLeft)-parseFloat(ac.paddingRight)-24;
+ const ah=area.clientHeight-parseFloat(ac.paddingTop)-parseFloat(ac.paddingBottom)-12;
+ const screenH=Math.max(150,Math.min(ah-py,(aw-px)*sz.h/sz.w,720));
+ const screenW=screenH*sz.w/sz.h;
+ watch.style.width=(screenW+px)+"px";watch.style.height=(screenH+py)+"px";
+ $("clock").style.fontSize=(screenW*.195)+"px";
+}
+function point(e){
+ const r=canvas.getBoundingClientRect();
+ return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};
+}
+function hit(p){
+ for(let i=state.items.length-1;i>=0;i--){
+  const it=state.items[i],a=-(it.rotation||0)*Math.PI/180,dx=p.x-it.x,dy=p.y-it.y;
+  const x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a),d=itemSize(it);
+  if(Math.abs(x)<=Math.max(d.w/2,12)&&Math.abs(y)<=Math.max(d.h/2,12))return it;
+ }
+ return null;
+}
+const pointers=new Map();
+let gesture=null;
+function startGesture(mode,p,it){
+ gesture={mode,start:p,id:it?it.id:null,original:it?clone(it):null};
+}
+function startPinch(){
+ const pts=[...pointers.values()];if(pts.length<2)return;
+ let it=gesture&&gesture.id?state.items.find(i=>i.id===gesture.id):getSelected();
+ if(!it)it=hit(pts[0])||hit(pts[1])||getSelected();
+ if(!it)return;
+ selected=it.id;
+ const [a,b]=pts;
+ gesture={mode:"pinch",id:it.id,original:clone(it),start:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},distance:Math.max(1,Math.hypot(b.x-a.x,b.y-a.y)),angle:Math.atan2(b.y-a.y,b.x-a.x)};
+ syncUI();
+}
+canvas.addEventListener("pointerdown",e=>{
+ if(e.pointerType==="mouse"&&e.button!==0)return;
+ e.preventDefault();
+ if(!pointers.size)commitPending();
+ try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+ const p=point(e);pointers.set(e.pointerId,p);
+ if(pointers.size===2){startPinch();requestRender();return;}
+ if(pointers.size>2)return;
+ let it=getSelected();
+ if(it){
+  const hp=handlePoints(it),ro=visibleHandle(hp.rotate),re=visibleHandle(hp.resize);
+  if(Math.hypot(p.x-re.x,p.y-re.y)<23){startGesture("resize",p,it);return;}
+  if(Math.hypot(p.x-ro.x,p.y-ro.y)<23){startGesture("rotate",p,it);return;}
+ }
+ it=hit(p);selected=it?it.id:null;startGesture(it?"move":"none",p,it);syncUI(true);requestRender();
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!pointers.has(e.pointerId))return;
+ e.preventDefault();const p=point(e);pointers.set(e.pointerId,p);
+ if(!gesture||!gesture.id)return;
+ const it=state.items.find(i=>i.id===gesture.id);if(!it)return;
+ const o=gesture.original;
+ if(gesture.mode==="move"){
+  it.x=clamp(o.x+p.x-gesture.start.x,0,W);it.y=clamp(o.y+p.y-gesture.start.y,0,H);
+ }else if(gesture.mode==="resize"){
+  const d0=Math.max(1,Math.hypot(gesture.start.x-o.x,gesture.start.y-o.y));
+  const d=Math.hypot(p.x-o.x,p.y-o.y);
+  it.size=clamp(o.size*d/d0,15,1600);
+ }else if(gesture.mode==="rotate"){
+  const a0=Math.atan2(gesture.start.y-o.y,gesture.start.x-o.x),a=Math.atan2(p.y-o.y,p.x-o.x);
+  it.rotation=normAngle(o.rotation+(a-a0)*180/Math.PI);
+ }else if(gesture.mode==="pinch"&&pointers.size>=2){
+  const [a,b]=[...pointers.values()],mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+  it.size=clamp(o.size*Math.hypot(b.x-a.x,b.y-a.y)/gesture.distance,15,1600);
+  it.rotation=normAngle(o.rotation+(Math.atan2(b.y-a.y,b.x-a.x)-gesture.angle)*180/Math.PI);
+  it.x=clamp(o.x+mid.x-gesture.start.x,0,W);it.y=clamp(o.y+mid.y-gesture.start.y,0,H);
+ }
+ syncUI();requestRender();
+});
+function finishGesture(){
+ if(pointers.size||gesture){pointers.clear();gesture=null;commitPending();}
+}
+function endPointer(e){
+ if(!pointers.has(e.pointerId))return;
+ pointers.delete(e.pointerId);
+ if(pointers.size===1){
+  const it=gesture&&gesture.id?state.items.find(i=>i.id===gesture.id):null;
+  // Ignore the remaining finger after a pinch to prevent a sudden jump.
+  gesture={mode:"none",id:it?it.id:null};
+ }else if(!pointers.size){gesture=null;commit();syncUI(true);}
+}
+canvas.addEventListener("pointerup",endPointer);
+canvas.addEventListener("pointercancel",endPointer);
+canvas.addEventListener("lostpointercapture",e=>{if(pointers.has(e.pointerId))endPointer(e);});
+const watch=$("watch");
+watch.addEventListener("touchmove",e=>{if(e.cancelable)e.preventDefault();},{passive:false});
+watch.addEventListener("gesturestart",e=>e.preventDefault());
+watch.addEventListener("gesturechange",e=>e.preventDefault());
+watch.addEventListener("dblclick",e=>{const it=hit(point(e));if(it)select(it.id,true);});
+watch.addEventListener("contextmenu",e=>e.preventDefault());
+
+
+function openModal(title,build){
+ const m=$("modal");
+ if(m.open)m.close();
+ $("modalTitle").textContent=title;$("modalBody").replaceChildren();
+ build($("modalBody"));m.showModal();
+}
+function closeModal(){if($("modal").open)$("modal").close();}
+$("modalClose").addEventListener("click",closeModal);
+$("modal").addEventListener("click",e=>{if(e.target===$("modal")){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal();}});
+let exportURL=null;
+$("modal").addEventListener("close",()=>{
+ // Delay revocation so a newly opened image tab can still load the blob.
+ const old=exportURL;
+ if(old&&!$("modal").open){exportURL=null;setTimeout(()=>URL.revokeObjectURL(old),120000);}
+});
+function paragraph(parent,text,cls=""){const p=el("p",cls,text);parent.appendChild(p);return p;}
+function confirmAction(title,message,yes,fn){
+ openModal(title,body=>{
+  paragraph(body,message);
+  const actions=el("div","dialog-actions");
+  actions.append(button(yes,"danger",()=>{closeModal();fn();}),button("Cancel","",closeModal));body.append(actions);
+ });
+}
+function showHelp(){
+ openModal("How to put it on your watch",body=>{
+  paragraph(body,"This app makes a picture. Your Apple Watch adds the time on top using its Photos face.", "hint");
+  const ol=el("ol","steps");
+  const steps=[
+   "<b>Save the picture to Photos on the iPhone.</b> Tap Save to Photos here, then Save Image. If you made it on an iPad, AirDrop it to the iPhone, or use iCloud Photos.",
+   "<b>Open the Watch app</b> on the iPhone.",
+   "<b>Tap Face Gallery</b>, then choose <b>Photos</b>.",
+   "<b>Choose your picture.</b> Put the time at the top if you can choose where it goes.",
+   "<b>Tap Add.</b> Your new watch face is ready!"
+  ];
+  steps.forEach(s=>{const li=el("li");const span=el("span");span.innerHTML=s;li.append(span);ol.append(li);});
+  body.append(ol);
+  const p=paragraph(body,"The exported PNG doesn't include the sample clock, guides, or selection handles. The watch may change the time position or crop the picture slightly.","hint");p.style.marginTop="14px";
+  const box=el("div","callout");box.innerHTML="<b>Add to your iPad Home Screen:</b> In Safari, tap Share, then Add to Home Screen.";body.append(box);
+  const p2=paragraph(body,"Saved designs stay in this browser on this device. The Safari page and the Home Screen app may have separate storage.","hint");p2.style.marginTop="12px";
+ });
+}
+
+function renderSaved(){
+ const grid=$("savedGrid");grid.replaceChildren();
+ let data;
+ try{data=readStore();}catch(e){grid.append(el("p","empty",e.message));return;}
+ if(!data.faces.length){const empty=el("div","empty","💖 Your saved faces will appear here.");empty.style.gridColumn="1 / -1";grid.append(empty);return;}
+ [...data.faces].reverse().forEach(face=>{
+  if(!face||!validDesign(face.design))return;
+  addAssets(face.assets);
+  const card=el("div","saved-card");card.dataset.savedId=face.id;
+  const open=button("","saved-open",()=>openSaved(face.id));open.setAttribute("aria-label","Open "+face.name);
+  const c=makeCanvasThumb(220,269);renderDesign(c,face.design,220,269);open.append(c);
+  card.append(open,el("strong","",face.name||"My watch face"),el("span","hint",(face.design.size||"45")+" mm"));
+  const row=el("div","row");
+  const o=button("Open","primary",()=>openSaved(face.id));
+  const del=button("Delete","danger",()=>confirmAction("Delete saved face?","Delete “"+(face.name||"My watch face")+"” from My Faces?", "Delete",()=>{
+   try{
+    const latest=readStore();latest.faces=latest.faces.filter(f=>f.id!==face.id);localStorage.setItem(STORE,JSON.stringify(latest));
+    if(currentSavedId===face.id){currentSavedId=null;persistDraft();}
+    renderSaved();toast("Saved face deleted.");
+   }catch(e){toast(e.message||"Could not delete this face.");}
+  }));
+  row.append(o,del);card.append(row);grid.append(card);
+ });
+}
+function openSaved(id){
+ try{
+  const face=readStore().faces.find(f=>f.id===id);if(!face||!validDesign(face.design))return;
+  addAssets(face.assets);
+  change(()=>{state=clone(face.design);if(!SIZES[state.size])state.size="45";selected=null;currentSavedId=id;});
+  layoutWatch();syncUI(true);persistDraft();toast("Opened "+face.name);
+ }catch(e){toast(e.message||"Could not open this face.");}
+}
+function saveDesign(){
+ finishGesture();commitPending();
+ let data;
+ try{data=readStore();}catch(e){toast(e.message);return;}
+ const existing=data.faces.find(f=>f.id===currentSavedId);
+ openModal("Save your design",body=>{
+  const label=el("label","","Design name");label.htmlFor="designName";
+  const input=el("input");input.id="designName";input.maxLength=40;input.value=state.name||"My watch face";
+  body.append(label,input);
+  const actions=el("div","dialog-actions");
+  const store=update=>{
+   try{
+    const latest=readStore();
+    const name=input.value.trim()||"My watch face";
+    const design=clone(state);design.name=name;
+    let id=currentSavedId;
+    const idx=update?latest.faces.findIndex(f=>f.id===id):-1;
+    if(idx>=0){
+      latest.faces[idx]={...latest.faces[idx],name,updatedAt:new Date().toISOString(),design,assets:pickAssets(design)};
+    }else{
+      id=uid();latest.faces.push({id,name,createdAt:new Date().toISOString(),design,assets:pickAssets(design)});
+    }
+    localStorage.setItem(STORE,JSON.stringify(latest));
+    currentSavedId=id;state.name=name;committed=JSON.stringify(state);persistDraft();syncUI();
+    closeModal();setTab("saved");toast("Your design is saved! 💖");
+   }catch(e){toast(e.name==="QuotaExceededError"?"Storage is full. Delete a saved face you don't need, or export this picture.":(e.message||"Could not save your design."));}
+  };
+  if(existing){
+   actions.append(button("Update saved face","primary",()=>store(true)),button("Save as a new face","",()=>store(false)));
+  }else actions.append(button("💾 Save to My Faces","primary",()=>store(false)));
+  body.append(actions);
+  const p=paragraph(body,"Saving a design keeps it here so you can edit it later. To put it on your watch, use Save to Photos.","hint");p.style.marginTop="14px";
+ });
+}
+
+function pictureMode(mode){
+ const it=getSelected();if(!it||it.type!=="image")return;
+ change(()=>applyPictureMode(it,mode));syncUI(true);
+}
+function applyPictureMode(it,mode){
+ const ratio=it.ratio||1;
+ it.x=W/2;it.y=H/2;it.rotation=0;
+ it.size=mode==="fill"?Math.max(H,W/ratio):Math.min(H,W/ratio);
+ if(mode==="fill"){
+  const i=state.items.indexOf(it);
+  if(i>0){state.items.splice(i,1);state.items.unshift(it);}
+ }
+}
+async function uploadPicture(file){
+ if(!file)return;
+ if(file.type&&!file.type.startsWith("image/")){toast("Please choose a picture file.");return;}
+ let url;
+ try{
+  url=URL.createObjectURL(file);
+  const im=await loadImage(url);
+  if(!im.naturalWidth||!im.naturalHeight)throw new Error("Empty image");
+  if(state.items.length>=100){toast("Delete an item before adding another picture.");return;}
+  const max=1280,scale=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
+  const c=makeCanvasThumb(Math.max(1,Math.round(im.naturalWidth*scale)),Math.max(1,Math.round(im.naturalHeight*scale)));
+  const ctx=c.getContext("2d");ctx.drawImage(im,0,0,c.width,c.height);
+  let transparent=false;
+  if(/png|webp|gif|svg/.test(file.type)){
+   const data=ctx.getImageData(0,0,c.width,c.height).data;
+   for(let i=3;i<data.length;i+=4){if(data[i]<255){transparent=true;break;}}
+  }
+  let src;
+  if(transparent)src=c.toDataURL("image/png");
+  else src=c.toDataURL("image/jpeg",.9);
+  if(transparent&&src.length>1800000){
+   // Keep very large transparent uploads manageable while retaining transparency.
+   const small=makeCanvasThumb(Math.max(1,Math.round(c.width*.5)),Math.max(1,Math.round(c.height*.5)));
+   small.getContext("2d").drawImage(c,0,0,small.width,small.height);src=small.toDataURL("image/png");
+  }
+  await loadImage(src);
+  const id=uid();ensureAsset(id,src);
+  await loadImage(src);
+  const item={id:uid(),type:"image",asset:id,name:(file.name||"Picture").replace(/\.[^.]+$/,"").slice(0,40),ratio:im.naturalWidth/im.naturalHeight,x:W/2,y:H/2,size:200,rotation:0,opacity:1};
+  change(()=>{
+   state.items.push(item);
+   if(uploadMode==="fill")applyPictureMode(item,"fill");
+   else {item.y=265;if(item.ratio>1)item.size=180/item.ratio;}
+   selected=item.id;
+  });
+  syncUI(true);toast("Picture added! Drag it to move, or pinch to resize and rotate.");
+ }catch(e){toast("Couldn't open that picture. Try a JPG, JPEG, or PNG image.");}
+ finally{if(url)URL.revokeObjectURL(url);}
+}
+
+function rememberName(){
+ const name=$("nameInput").value.trim();if(!name)return false;
+ playerName=name;
+ try{const data=readStore();data.playerName=name;localStorage.setItem(STORE,JSON.stringify(data));}
+ catch(e){toast("Your name couldn't be saved for next time.");}
+ return true;
+}
+function exportCanvas(){
+ const size=SIZES[state.size],c=makeCanvasThumb(size.w,size.h);
+ renderDesign(c,state,size.w,size.h);return c;
+}
+function canvasBlobSync(c){
+ const data=c.toDataURL("image/png"),parts=data.split(","),bin=atob(parts[1]);
+ const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return new Blob([bytes],{type:"image/png"});
+}
+function downloadBlob(url,name){
+ const a=el("a");a.href=url;a.download=name;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+}
+function exportPicture(){
+ finishGesture();commitPending();
+ const missing=state.items.some(it=>it.type==="image"&&(!images[it.asset]||!images[it.asset].complete||!images[it.asset].naturalWidth));
+ if(missing){toast("Your picture is still loading. Try again in a moment.");return;}
+ try{
+  const c=exportCanvas(),blob=canvasBlobSync(c);
+  const filename="watch-face-"+state.size+"mm-"+c.width+"x"+c.height+".png";
+  let file=null;
+  try{file=new File([blob],filename,{type:"image/png"});}catch(_){}
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  let canShare=false;
+  try{canShare=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));}catch(_){}
+  const url=URL.createObjectURL(blob);
+  const sharing=ios&&canShare;
+  if(!sharing)downloadBlob(url,filename);
+  openModal("Your watch picture",body=>{
+   exportURL=url;
+   const size=SIZES[state.size];
+   paragraph(body,state.size+" mm · "+size.w+" × "+size.h+" pixels. Your watch will add the time.","hint");
+   const img=el("img","export-image");img.id="exportPreview";img.src=url;img.alt="Exported watch face picture";body.append(img);
+   const instruction=paragraph(body,sharing?"Tap Save to Photos, then choose Save Image.":"Your PNG download has started. You can also open the image below, then press and hold to save it.");
+   instruction.style.textAlign="center";
+   const actions=el("div","dialog-actions");
+   async function share(){
+    try{
+     await navigator.share({files:[file]});
+     instruction.textContent="If you chose Save Image, your picture is in Photos. Next, see how to put it on your watch.";
+    }catch(e){
+     if(e.name==="AbortError"){instruction.textContent="Sharing was closed. You can try again, or press and hold the picture to save it.";return;}
+     instruction.textContent="Press and hold the picture above to save it, or use Download PNG.";
+    }
+   }
+   if(sharing)actions.append(button("📸 Save to Photos","yellow",share));
+   else if(canShare)actions.append(button("Share picture","",share));
+   const row=el("div","row");
+   row.append(button("⬇️ Download PNG","",()=>downloadBlob(url,filename)));
+   const link=el("a","linkbutton","Open image in new tab");link.href=url;link.target="_blank";link.rel="noopener";row.append(link);actions.append(row);
+   paragraph(actions,"On iPad or iPhone, you can press and hold the picture and tap Save to Photos or Save Image.","hint").style.textAlign="center";
+   actions.append(button("How to put it on your watch","primary",showHelp));body.append(actions);
+  });
+  // Initiate sharing directly inside the user's tap to satisfy iPad Safari.
+  if(sharing){
+   navigator.share({files:[file]}).then(()=>{
+    toast("Sharing finished. Check Photos for your picture.");
+   }).catch(e=>{
+    if(e.name!=="AbortError")toast("Press and hold the picture to save it, or download the PNG.");
+   });
+  }
+ }catch(e){toast("Couldn't make the picture. Please try again.");}
+}
+
+function bindControls(){
+ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+ document.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{change(()=>state.size=b.dataset.size);layoutWatch();requestRender();}));
+ document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>doAction(b.dataset.action)));
+ $("undoBtn").onclick=undo;$("redoBtn").onclick=redo;
+ $("guidesToggle").onchange=requestRender;
+$("clockToggle").onchange=requestRender;
+ $("editSelected").onclick=()=>setTab("edit");$("layersBtn").onclick=()=>setTab("edit");
+ $("helpBtn").onclick=showHelp;$("saveBtn").onclick=saveDesign;$("gallerySave").onclick=saveDesign;$("exportBtn").onclick=exportPicture;
+ $("clearBtn").onclick=()=>confirmAction("Clear this watch face?","Remove all stickers, words, and pictures and start with a plain background? Your saved faces will stay safe. You can tap Undo to bring this design back.","Clear all",()=>{
+  change(()=>{state={size:state.size,name:"My watch face",bg:{kind:"solid",color:"#7138e8"},items:[]};selected=null;currentSavedId=null;});syncUI(true);
+ });
+ $("bgCustom").addEventListener("input",e=>{state.bg={kind:"solid",color:e.target.value};requestRender();});
+ $("bgCustom").addEventListener("change",commit);
+ function addTypedText(){
+  const text=$("newText").value.trim();
+  if(!text){toast("Type some words first!");$("newText").focus();return;}
+  addItem(makeText(text),true);$("newText").value="";
+ }
+ $("addTextBtn").onclick=addTypedText;
+ $("addNameBtn").onclick=()=>{
+  if(!rememberName()){toast("Type your name first!");$("nameInput").focus();return;}
+  addItem(makeText(playerName),true);
+ };
+ function live(id,event,fn){
+  $(id).addEventListener("focus",()=>{if(id!=="editText")commitPending();});
+  $(id).addEventListener(event,e=>{const it=getSelected();if(!it)return;fn(it,e.target);syncUI();requestRender();});
+  $(id).addEventListener("change",()=>commit());
+  $(id).addEventListener("blur",commitPending);
+ }
+ live("editText","input",(it,t)=>{if(it.type==="text")it.text=t.value;});
+ live("sizeRange","input",(it,t)=>it.size=Number(t.value));
+ live("rotateRange","input",(it,t)=>it.rotation=Number(t.value));
+ live("opacityRange","input",(it,t)=>it.opacity=Number(t.value)/100);
+ live("textCustom","input",(it,t)=>it.color=t.value);
+ live("outlineColor","input",(it,t)=>it.outlineColor=t.value);
+ $("outlineToggle").onchange=e=>{const it=getSelected();if(it)change(()=>it.outline=e.target.checked);};
+ $("shadowToggle").onchange=e=>{const it=getSelected();if(it)change(()=>it.shadow=e.target.checked);};
+ $("rotateLeft").onclick=()=>{const it=getSelected();if(it)change(()=>it.rotation=normAngle(it.rotation-15));};
+ $("rotateRight").onclick=()=>{const it=getSelected();if(it)change(()=>it.rotation=normAngle(it.rotation+15));};
+ document.querySelectorAll("[data-nudge]").forEach(b=>b.onclick=()=>{const it=getSelected();if(!it)return;const [x,y]=b.dataset.nudge.split(",").map(Number);change(()=>{it.x=clamp(it.x+x,0,W);it.y=clamp(it.y+y,0,H);});});
+ $("centerBtn").onclick=()=>{const it=getSelected();if(it)change(()=>{it.x=W/2;it.y=H/2;});};
+ $("fileInput").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";await uploadPicture(f);});
+ function setUploadMode(mode){uploadMode=mode;$("uploadFill").classList.toggle("active",mode==="fill");$("uploadSmall").classList.toggle("active",mode==="small");}
+ $("uploadFill").onclick=()=>setUploadMode("fill");$("uploadSmall").onclick=()=>setUploadMode("small");
+ $("fillBtn").onclick=$("editFillBtn").onclick=()=>pictureMode("fill");
+ $("fitBtn").onclick=$("editFitBtn").onclick=()=>pictureMode("fit");
+
+ document.addEventListener("keydown",e=>{
+  if($("modal").open)return;
+  const typing=e.target.matches("input,textarea,select,[contenteditable=true]");
+  if(typing)return;
+  const mod=e.ctrlKey||e.metaKey;
+  if(mod&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();return;}
+  if(mod&&e.key.toLowerCase()==="y"){e.preventDefault();redo();return;}
+  if(mod&&e.key.toLowerCase()==="d"&&getSelected()){e.preventDefault();doAction("duplicate");return;}
+  const it=getSelected();if(!it)return;
+  if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();doAction("delete");}
+  const moves={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]};
+  if(moves[e.key]){e.preventDefault();const [x,y]=moves[e.key];change(()=>{it.x=clamp(it.x+x,0,W);it.y=clamp(it.y+y,0,H);});}
+  if(e.key==="Escape")select(null);
+ });
+ window.addEventListener("pagehide",()=>{if(draftTimer)persistDraft();});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&draftTimer)persistDraft();});
+ window.addEventListener("storage",e=>{if(e.key===STORE&&activeTab==="saved")renderSaved();});
+}
+
+function init(){
+ let storageWarning="";
+ try{const data=readStore();playerName=typeof data.playerName==="string"?data.playerName:"";}
+ catch(e){storageWarning=e.message;}
+ try{
+  const raw=localStorage.getItem(DRAFT);
+  if(raw){const d=JSON.parse(raw);if(d&&validDesign(d.design)){addAssets(d.assets);state=d.design;if(!SIZES[state.size])state.size="45";currentSavedId=d.savedId||null;}}
+ }catch(e){storageWarning=storageWarning||"The previous draft could not be opened. Your saved faces are unchanged.";}
+ $("nameInput").value=playerName;
+ buildChoices();
+ // Preserve the rendered template compositions for refreshing web fonts.
+ document.querySelectorAll("#templateGrid .template").forEach((b,i)=>templateDesigns.push(newDesign(i)));
+ bindControls();committed=JSON.stringify(state);setTab("templates");layoutWatch();draw();
+ if(window.ResizeObserver)new ResizeObserver(layoutWatch).observe($("watchArea"));
+ window.addEventListener("resize",layoutWatch);
+ if(document.fonts&&document.fonts.addEventListener){
+  document.fonts.addEventListener("loadingdone",()=>{requestRender();refreshThumbnails();});
+  document.fonts.ready.then(()=>{requestRender();refreshThumbnails();});
+ }
+ if(storageWarning)toast(storageWarning);
+}
+init();
+})();
+</script>
+</body>
+</html>

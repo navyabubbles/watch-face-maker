@@ -1,0 +1,23 @@
+{
+  "name": "Watch Face Maker",
+  "short_name": "Watch Faces",
+  "description": "Design fun pictures for your Apple Watch.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7dc",
+  "theme_color": "#7138e8",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
